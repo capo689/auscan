@@ -5,11 +5,13 @@
 
 ---
 
+> Historical prototype notes. The [current guide](../README.md) distinguishes intended behavior from independently verified inputs. Interpret any confidence labels below as model output only.
+
 ## Abstract
 
 AuScan is a fully browser-deployed AI intelligence system that identifies geological terrain signatures associated with gold mineralization using multi-sensor satellite imagery, then applies those learned signatures to score unexplored regions for prospectivity. Built entirely as a React artifact running inside the Claude.ai sandbox, AuScan operates under severe network constraints — only `api.anthropic.com` is reachable — and turns that constraint into an architectural advantage: every capability, from geocoding to MRDS record lookup to spectral analysis, routes through a single, reliable AI endpoint.
 
-During live field testing, AuScan produced a **72% HIGH-confidence porphyry-epithermal hit at 42.609°N, -119.299°W** in Harney County, Oregon — a location subsequently confirmed against USGS MRDS records as falling within the documented Pueblo Mining District, a past gold producer with 97.81% of historic claims now closed and no active modern exploration. The system identified a real target that the market has not.
+One exploratory comparison involved a previously documented mining district. The model score was an uncalibrated similarity estimate. See section 8 for the evidence limits.
 
 ---
 
@@ -152,7 +154,7 @@ flowchart TD
 
 Each grid point receives a **composite score (0–100%)** with grade (NO_MATCH / LOW / MODERATE / HIGH / VERY_HIGH), confidence assessment, matched and missing features relative to the pattern fingerprint, estimated anomaly radius, and mineral spectral signature notes. Results stream into the UI as they complete — the score heat grid updates in real time.
 
-### 3.4 Target Phase — MRDS Validation & Export
+### 3.4 Target Phase — MRDS Comparison & Export
 
 High-confidence hits trigger a **USGS MRDS lookup** via Claude, which cross-references its training knowledge of the Mineral Resources Data System to report:
 - Nearest named mining district and distance
@@ -314,25 +316,11 @@ The NASA Earthdata token is explicitly excluded from persistence. It lives only 
 
 ---
 
-## 8. Real-World Validation
+## 8. Retrospective example and evidence limits
 
-AuScan has produced confirmed-valid prospectivity results against known geological records.
+One selected example overlapped a previously documented mining district in Oregon. The original notes do not provide a blinded sampling protocol, a reproducible record of all image retrievals or a complete set of negative comparisons. The number of independent predictions, exclusions and false positives cannot be recovered from that example. No accuracy or discovery rate follows from it.
 
-### Hit 1 — Pueblo Mining District, Harney County, Oregon
-- **Coordinates:** 42.609°N, -119.299°W
-- **Score:** 72% HIGH
-- **Sensor Coverage:** 2 sensors (ESRI + SWIR false color)
-- **Spectral Signature:** Concentric alteration zoning with Al-OH core (sericite/muscovite), clay mineral inner halo, chlorite-epidote propylitic outer zone. Elliptical morphology 4-6 km diameter consistent with porphyry or intrusion-related system. Multiple NE-SW and NW-SE lineaments at structural intersection.
-- **MRDS Validation:** USGS records confirm Pueblo Mining District as a documented past producer — deposit model Epithermal quartz-alunite Au, hosted in andesite, with gold as primary commodity and trace mercury, silver, copper. 985 historic BLM claims, 1 currently active, 97.81% closed.
-- **Significance:** The system identified an area with documented gold mineralization, meaningful alteration signature, and a gap between geological prospectivity and modern exploration coverage — exactly the profile of a viable exploration target.
-
-### Hit 2 — Unnamed Porphyry Target, Central Oregon
-- **Coordinates:** 43.696°N, -121.819°W
-- **Score:** 72% HIGH
-- **Spectral Signature:** Strong SWIR alteration with classic porphyry concentric zonation. Cyan-white core indicating intense phyllic/argillic alteration. 4-6 km alteration footprint. Multiple intersecting structural lineaments. Fault-controlled hydrology with water body distribution following structural fabric.
-- **Field Assessment:** Subdued visible expression (no strong gossans) suggests either limited supergene enrichment or system under pediment cover. Epithermal overprint at margins indicates potential for high-grade vein gold in outer halo zone.
-
----
+For an auditable comparison, see the [synthetic fixture](../README.md). Distinguish source imagery from a model's interpretation and verify any record against its original catalog entry.
 
 ## 9. Technical Specifications
 

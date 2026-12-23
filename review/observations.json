@@ -1,0 +1,26 @@
+[
+  {
+    "panel": "B",
+    "score": 66,
+    "grade": "MODERATE",
+    "matchedFeatures": [
+      "rust-colored band",
+      "branching channels"
+    ],
+    "missingFeatures": [
+      "field observations"
+    ]
+  },
+  {
+    "panel": "C",
+    "score": 28,
+    "grade": "LOW",
+    "matchedFeatures": [
+      "rust-colored surface"
+    ],
+    "missingFeatures": [
+      "branching channels",
+      "irregular ridge"
+    ]
+  }
+]

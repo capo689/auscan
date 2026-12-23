@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 304" role="img" aria-labelledby="title desc">
+<title id="title">Three artificial terrain sketches</title>
+<desc id="desc">A ridge and branching channels appear in A and B. A straight road and field boundaries in C share the same color.</desc>
+<defs>
+<pattern id="contour" width="27" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(-23)"><path d="M0 6h27" stroke="#acbb8c" stroke-opacity=".4" fill="none"/></pattern>
+<g id="hill"><rect width="270" height="210" fill="#496754"/><path d="M0 183L65 134L72 94L202 15L270 0V50L157 94L144 152L70 210H0Z" fill="#b97349"/><path d="M0 0H270V210H0Z" fill="url(#contour)"/><path d="M0 187Q55 148 104 136T200 41L270 27M96 137L63 92L14 86M144 117L200 151L247 203" fill="none" stroke="#bde2dc" stroke-width="5"/></g>
+</defs>
+<rect width="900" height="304" rx="10" fill="#162c2b"/>
+<use href="#hill" x="18" y="20"/><use href="#hill" transform="translate(585 20) scale(-1 1)"/>
+<g transform="translate(612 20)">
+<rect width="270" height="210" fill="#496754"/>
+<path d="M15 12h105v58H15zM135 12h120v58H135zM15 85h105v110H15zM135 85h120v110H135z" fill="#b97349"/>
+<path d="M128 0V210M0 77H270" stroke="#bde2dc" stroke-width="5"/></g>
+<g font-size="20" font-family="system-ui,sans-serif" fill="#f8f4dc"><text x="18" y="270">A · Reference</text><text x="315" y="270">B · Similar structure</text><text x="612" y="270">C · Similar color only</text></g></svg>
